@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Қыз Ұзату · Аружан</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Great+Vibes&family=Lora:ital,wght@0,400;0,500;1,400&display=swap&subset=cyrillic" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- SPLASH SCREEN — анимация открытия приглашения -->
+  <div class="splash-screen" id="splash">
+    <div class="splash-circle">
+      <p class="splash-text">Шақыру</p>
+      <div class="splash-ornament">◆</div>
+      <div class="splash-line"></div>
+    </div>
+  </div>
+
+  <div class="texture-overlay" aria-hidden="true"></div>
+
+  <!-- Плавающие лепестки -->
+  <div class="petals" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <!-- Золотые искорки -->
+  <div class="sparkles" aria-hidden="true">
+    <span style="top:10%;left:15%;animation-delay:0s;animation-duration:3s;"></span>
+    <span style="top:25%;left:80%;animation-delay:1s;animation-duration:4s;"></span>
+    <span style="top:40%;left:10%;animation-delay:2s;animation-duration:3.5s;"></span>
+    <span style="top:55%;left:70%;animation-delay:0.5s;animation-duration:4.5s;"></span>
+    <span style="top:70%;left:25%;animation-delay:1.5s;animation-duration:3s;"></span>
+    <span style="top:85%;left:60%;animation-delay:2.5s;animation-duration:4s;"></span>
+    <span style="top:15%;left:50%;animation-delay:3s;animation-duration:3.5s;"></span>
+    <span style="top:35%;left:90%;animation-delay:1.2s;animation-duration:4.2s;"></span>
+    <span style="top:60%;left:5%;animation-delay:0.8s;animation-duration:3.8s;"></span>
+    <span style="top:78%;left:45%;animation-delay:2.2s;animation-duration:4s;"></span>
+  </div>
+
+  <!-- АНИМИРОВАННЫЙ КАЗАХСКИЙ ОРНАМЕНТ — ВЕРХ -->
+  <div class="kazakh-ornament ornament-top" aria-hidden="true">
+    <svg viewBox="0 0 1200 80" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#c9a96e" />
+          <stop offset="50%" stop-color="#f0d99a" />
+          <stop offset="100%" stop-color="#c9a96e" />
+        </linearGradient>
+      </defs>
+      <path class="ornament-draw" d="M0 40 Q60 10 120 40 Q180 70 240 40 Q300 10 360 40 Q420 70 480 40 Q540 10 600 40 Q660 70 720 40 Q780 10 840 40 Q900 70 960 40 Q1020 10 1080 40 Q1140 70 1200 40" fill="none" stroke="url(#goldGrad)" stroke-width="1.5" />
+      <path class="ornament-draw" d="M0 40 Q60 70 120 40 Q180 10 240 40 Q300 70 360 40 Q420 10 480 40 Q540 70 600 40 Q660 10 720 40 Q780 70 840 40 Q900 10 960 40 Q1020 70 1080 40 Q1140 10 1200 40" fill="none" stroke="url(#goldGrad)" stroke-width="1" opacity="0.6" />
+    </svg>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-frame">
+      <!-- Внутренние угловые украшения -->
+      <div class="corner corner-tl"></div>
+      <div class="corner corner-tr"></div>
+      <div class="corner corner-bl"></div>
+      <div class="corner corner-br"></div>
+
+      <div class="ornament-line top reveal" data-delay="100">
+        <svg viewBox="0 0 300 30"><path d="M0 15 Q75 0 150 15 T300 15" fill="none" stroke="currentColor" stroke-width="1"/></svg>
+      </div>
+
+      <p class="hero-pre reveal" data-delay="200">Шақыру</p>
+      <h1 class="hero-title reveal" data-delay="400">Қыз&nbsp;Ұзату</h1>
+      <p class="hero-name reveal" data-delay="600">Аружан</p>
+      <div class="hero-divider reveal" data-delay="800"><span class="line-left"></span><span class="diamond">◆</span><span class="line-right"></span></div>
+      <p class="hero-date reveal" data-delay="1000">
+        <span id="hero-day">15</span>&nbsp;·&nbsp;<span id="hero-month">қыркүйек</span>&nbsp;·&nbsp;<span id="hero-year">2026</span>
+      </p>
+
+      <div class="ornament-line bottom reveal" data-delay="1100">
+        <svg viewBox="0 0 300 30"><path d="M0 15 Q75 30 150 15 T300 15" fill="none" stroke="currentColor" stroke-width="1"/></svg>
+      </div>
+
+      <div class="scroll-hint reveal" data-delay="1400">
+        <span>төмен қарай</span>
+        <div class="arrow"></div>
+      </div>
+
+      <!-- Декоративный шанырак -->
+      <div class="hero-shanyrak reveal" data-delay="1600" aria-hidden="true">
+        <svg viewBox="0 0 200 100" class="shanyrak-svg">
+          <path class="shanyrak-draw" d="M10 90 Q10 10 100 10 Q190 10 190 90" fill="none" stroke="url(#shanyrakGrad)" stroke-width="1.2" />
+          <line class="shanyrak-draw" x1="100" y1="10" x2="100" y2="45" stroke="url(#shanyrakGrad)" stroke-width="0.8" />
+          <line class="shanyrak-draw" x1="55" y1="24" x2="100" y2="45" stroke="url(#shanyrakGrad)" stroke-width="0.8" />
+          <line class="shanyrak-draw" x1="145" y1="24" x2="100" y2="45" stroke="url(#shanyrakGrad)" stroke-width="0.8" />
+          <line class="shanyrak-draw" x1="30" y1="48" x2="100" y2="45" stroke="url(#shanyrakGrad)" stroke-width="0.8" />
+          <line class="shanyrak-draw" x1="170" y1="48" x2="100" y2="45" stroke="url(#shanyrakGrad)" stroke-width="0.8" />
+          <circle class="shanyrak-draw" cx="100" cy="45" r="5" fill="none" stroke="url(#shanyrakGrad)" stroke-width="0.8" />
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- КАЗАХСКИЙ ОРНАМЕНТ — РАЗДЕЛИТЕЛЬ -->
+  <div class="kazakh-ornament divider" aria-hidden="true">
+    <svg viewBox="0 0 1200 60" preserveAspectRatio="none">
+      <path class="ornament-draw" d="M0 30 Q50 0 100 30 Q150 60 200 30 Q250 0 300 30 Q350 60 400 30 Q450 0 500 30 Q550 60 600 30 Q650 0 700 30 Q750 60 800 30 Q850 0 900 30 Q950 60 1000 30 Q1050 0 1100 30 Q1150 60 1200 30" fill="none" stroke="url(#goldGrad)" stroke-width="1.2" />
+    </svg>
+  </div>
+
+  <!-- ПРИВЕТСТВИЕ -->
+  <section class="section greeting">
+    <div class="container">
+      <p class="eyebrow reveal">Құрметті қонақтар</p>
+      <h2 class="reveal" data-delay="150">Құрметті қонақтар</h2>
+      <p class="lead reveal" data-delay="300">
+        Үлкен қуанышпен шақырамыз! Сіздерді біздің отбасымыздың өміріндегі
+        ең маңызды күнге — қызымыз <em>Аружанның Қыз Ұзатына</em> шақырамыз.
+        Сіздің қатысуыңыз бұл кештің ең үлкен сыйлығы болмақ.
+      </p>
+      <div class="flourish reveal" data-delay="450">◆ ◆ ◆</div>
+    </div>
+  </section>
+
+  <!-- ТОЙ ИЕЛЕРІ -->
+  <section class="section hosts-section">
+    <div class="container">
+      <div class="shanyrak reveal" aria-hidden="true">
+        <svg viewBox="0 0 200 100">
+          <defs>
+            <linearGradient id="shanyrakGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#c9a96e" />
+              <stop offset="100%" stop-color="#a68a4e" />
+            </linearGradient>
+          </defs>
+          <path class="shanyrak-draw" d="M20 80 Q20 20 100 20 Q180 20 180 80" fill="none" stroke="url(#shanyrakGrad)" stroke-width="1.5" />
+          <line class="shanyrak-draw" x1="100" y1="20" x2="100" y2="50" stroke="url(#shanyrakGrad)" stroke-width="1" />
+          <line class="shanyrak-draw" x1="60" y1="32" x2="100" y2="50" stroke="url(#shanyrakGrad)" stroke-width="1" />
+          <line class="shanyrak-draw" x1="140" y1="32" x2="100" y2="50" stroke="url(#shanyrakGrad)" stroke-width="1" />
+          <line class="shanyrak-draw" x1="40" y1="52" x2="100" y2="50" stroke="url(#shanyrakGrad)" stroke-width="1" />
+          <line class="shanyrak-draw" x1="160" y1="52" x2="100" y2="50" stroke="url(#shanyrakGrad)" stroke-width="1" />
+          <circle class="shanyrak-draw" cx="100" cy="50" r="4" fill="none" stroke="url(#shanyrakGrad)" stroke-width="1" />
+        </svg>
+      </div>
+      <p class="eyebrow reveal">Той иелері</p>
+      <h2 class="reveal" data-delay="150">Марат & Динара</h2>
+      <p class="lead reveal" data-delay="300">
+        Құрметті қонақтар, қызымыз Аружанның қыз ұзату тойына шақырамыз!
+      </p>
+      <div class="flourish reveal" data-delay="450">◆ ◆ ◆</div>
+    </div>
+  </section>
+
+  <!-- ОБРАТНЫЙ ОТСЧЁТ -->
+  <section class="section countdown-section">
+    <div class="container">
+      <p class="eyebrow reveal">Тойға қалған уақыт</p>
+      <h2 class="reveal" data-delay="150">Санаулы сәттер</h2>
+      <div class="countdown reveal" data-delay="200">
+        <div class="cd-item">
+          <div class="cd-num" id="cd-days">00</div>
+          <div class="cd-label">күн</div>
+        </div>
+        <div class="cd-sep">:</div>
+        <div class="cd-item">
+          <div class="cd-num" id="cd-hours">00</div>
+          <div class="cd-label">сағат</div>
+        </div>
+        <div class="cd-sep">:</div>
+        <div class="cd-item">
+          <div class="cd-num" id="cd-minutes">00</div>
+          <div class="cd-label">минут</div>
+        </div>
+        <div class="cd-sep">:</div>
+        <div class="cd-item">
+          <div class="cd-num" id="cd-seconds">00</div>
+          <div class="cd-label">секунд</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- КАЛЕНДАРЬ -->
+  <section class="section calendar-section">
+    <div class="container">
+      <p class="eyebrow reveal">Той күні</p>
+      <h2 class="reveal" data-delay="150" id="cal-title">Қыркүйек 2026</h2>
+      <div class="calendar reveal" data-delay="300">
+        <div class="cal-weekdays">
+          <span>Дс</span><span>Сс</span><span>Ср</span><span>Бс</span><span>Жм</span><span>Сб</span><span>Жс</span>
+        </div>
+        <div class="cal-days" id="cal-days"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ДЕТАЛИ -->
+  <section class="section details-section">
+    <div class="container">
+      <p class="eyebrow reveal">Кеш бағдарламасы</p>
+      <h2 class="reveal" data-delay="150">Той бағдарламасы</h2>
+      <div class="details-grid">
+        <div class="detail-card reveal" data-delay="100">
+          <div class="detail-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <h3>Қонақтар жиылысы</h3>
+          <p>17:00</p>
+        </div>
+        <div class="detail-card reveal" data-delay="250">
+          <div class="detail-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+          <h3>Той басталуы</h3>
+          <p>18:00</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- АДРЕС -->
+  <section class="section location-section">
+    <div class="container">
+      <p class="eyebrow reveal">Өтетін жер</p>
+      <h2 class="reveal" data-delay="150">Alikhan Saltanat Sarayi</h2>
+      <p class="lead reveal" data-delay="300">
+        Алматы қаласы<br/>
+        12 қыркүйек 2026 ж. · 18:00
+      </p>
+      <a class="btn reveal" data-delay="450" id="map-link"
+         href="https://2gis.kz/almaty/geo/70000001111056659"
+         target="_blank" rel="noopener">Картаны ашу</a>
+    </div>
+  </section>
+
+  <!-- ФИНАЛ -->
+  <section class="section finale">
+    <div class="container">
+      <div class="flourish reveal">◆ ◆ ◆</div>
+      <h2 class="reveal" data-delay="150">Сіздерді күтеміз!</h2>
+      <p class="signature reveal" data-delay="450">Махаббатпен шақырамыз</p>
+    </div>
+  </section>
+
+  <!-- НИЖНИЙ ОРНАМЕНТ -->
+  <div class="kazakh-ornament ornament-bottom" aria-hidden="true">
+    <svg viewBox="0 0 1200 80" preserveAspectRatio="none">
+      <path class="ornament-draw" d="M0 40 Q60 70 120 40 Q180 10 240 40 Q300 70 360 40 Q420 10 480 40 Q540 70 600 40 Q660 10 720 40 Q780 70 840 40 Q900 10 960 40 Q1020 70 1080 40 Q1140 10 1200 40" fill="none" stroke="url(#goldGrad)" stroke-width="1.5" />
+    </svg>
+  </div>
+
+  <footer>
+    <p>Махаббатпен жасалды · 2026</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
